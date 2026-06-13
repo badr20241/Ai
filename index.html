@@ -413,6 +413,7 @@
             margin-bottom: 0.5rem;
         }
 
+        /* تحسينات Lightbox */
         .lightbox {
             display: none;
             position: fixed;
@@ -420,32 +421,162 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.95);
+            background: rgba(0, 0, 0, 0.98);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            animation: fadeInLightbox 0.3s ease;
+            overflow: auto;
         }
         .lightbox.active {
             display: flex;
         }
+        .lightbox-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
         .lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
+            max-width: 95%;
+            max-height: 80vh;
+            border-radius: 16px;
+            box-shadow: 0 0 80px rgba(37, 99, 235, 0.8),
+                        0 0 120px rgba(57, 255, 20, 0.4);
+            animation: zoomIn 0.4s ease;
+            object-fit: contain;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+        }
+        .lightbox-info {
+            background: rgba(30, 58, 95, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
             border-radius: 12px;
-            box-shadow: 0 0 60px rgba(37, 99, 235, 0.5);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            text-align: center;
+            max-width: 600px;
+            animation: slideUp 0.4s ease 0.1s backwards;
+        }
+        .lightbox-info h3 {
+            font-size: 1.4rem;
+            color: var(--neon-green);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .lightbox-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .lightbox-category {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.8rem;
         }
         .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2.5rem;
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
             color: white;
             cursor: pointer;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            z-index: 2001;
+            background: rgba(37, 99, 235, 0.2);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            line-height: 1;
+            border: 2px solid rgba(37, 99, 235, 0.4);
         }
         .lightbox-close:hover {
             color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.2);
+            transform: rotate(90deg) scale(1.1);
+            border-color: var(--neon-green);
+        }
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2001;
+            display: flex;
+            gap: 1rem;
+        }
+        .lightbox-nav.right {
+            right: 30px;
+        }
+        .lightbox-nav.left {
+            left: 30px;
+        }
+        .lightbox-nav button {
+            background: rgba(37, 99, 235, 0.3);
+            border: 2px solid rgba(37, 99, 235, 0.5);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-nav button:hover {
+            background: rgba(37, 99, 235, 0.7);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            transform: scale(1.1);
+        }
+        .lightbox-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 58, 95, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: var(--text-white);
+            font-weight: 600;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            z-index: 2001;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeInLightbox {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .social {
@@ -662,6 +793,18 @@
                 width: 150px;
                 height: 150px;
             }
+            .lightbox-close {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+                top: 20px;
+                right: 20px;
+            }
+            .lightbox-nav { display: none; }
+            .lightbox-counter {
+                font-size: 0.85rem;
+                padding: 0.6rem 1rem;
+            }
         }
         @media (max-width: 480px) {
             .portfolio-grid { grid-template-columns: 1fr; }
@@ -738,7 +881,7 @@
         <div class="hero-content">
             <img src="images/logo.png" alt="البرق المتقطع" class="hero-logo">
             <h1>بدر مصطفى<br><span class="highlight">مصمم جرافيك</span> <span class="neon">محترف</span></h1>
-            <p>أحول الأفكار إلى واقع بصري مذهل. متخصص في التصميم الجرافيكي، هوية الشركات، وتصميم واجهات المستخدم بأسلوب عصري ومبتكر. خبرة 4 سنوات في عالم التصميم الإبداعي.</p>
+            <p>أحول الأفكار إلى واقع بصري مذهل. متخصص في التصميم الجرافيكي، هوية الشركات، وتصميم واجهات المستخدم [...]
             <div class="hero-buttons">
                 <a href="#portfolio" class="btn btn-primary">
                     <i class="fas fa-briefcase"></i>
@@ -763,8 +906,8 @@
         <div class="about-container">
             <div class="about-content fade-in">
                 <h3>بدر مصطفى - مصمم جرافيك</h3>
-                <p>أنا بدر مصطفى، مصمم جرافيكي محترف مع خبرة 4 سنوات في مجال التصميم الإبداعي. أؤمن بأن التصميم الجيد هو مزيج من الجمال والوظيفة، وأعمل دائماً على تقديم حلول تصميمية مبتكرة تلبي احتياجات العملاء وتتجاوز توقعاتهم.</p>
-                <p>طورت مهاراتي في مجالات متعددة تشمل تصميم الهوية البصرية، التصميم الرقمي، وتصميم واجهات المستخدم. أسعى دائماً لمواكبة أحدث التقنيات والاتجاهات في عالم التصميم لأقدم أفضل النتائج لعملائي.</p>
+                <p>أنا بدر مصطفى، مصمم جرافيكي محترف مع خبرة 4 سنوات في مجال التصميم الإبداعي. أؤمن بأن التصميم الجي�[...]
+                <p>طورت مهاراتي في مجالات متعددة تشمل تصميم الهوية البصرية، التصميم الرقمي، وتصميم واجهات المستخد�[...]
                 <div class="skills">
                     <span class="skill-tag">تصميم الهوية</span>
                     <span class="skill-tag">UI/UX</span>
@@ -792,7 +935,7 @@
             <button class="filter-btn" data-filter="art">فني</button>
         </div>
         <div class="portfolio-grid" id="portfolioGrid">
-            <div class="portfolio-item" data-category="poster" onclick="openLightbox('images/work1.jpg')">
+            <div class="portfolio-item" data-category="poster" onclick="openLightbox(0)">
                 <img src="images/work1.jpg" alt="بوستر حسن - الدراجات النارية">
                 <div class="portfolio-overlay">
                     <span class="category">بوستر</span>
@@ -800,7 +943,7 @@
                     <p>تصميم بوستر دعائي لحفلة موسيقية</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="poster" onclick="openLightbox('images/work2.jpg')">
+            <div class="portfolio-item" data-category="poster" onclick="openLightbox(1)">
                 <img src="images/work2.jpg" alt="بوستر حسن - المجموعة">
                 <div class="portfolio-overlay">
                     <span class="category">بوستر</span>
@@ -808,7 +951,7 @@
                     <p>تصميم بوستر جماعي لحفلة موسيقية</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="poster" onclick="openLightbox('images/work3.jpg')">
+            <div class="portfolio-item" data-category="poster" onclick="openLightbox(2)">
                 <img src="images/work3.jpg" alt="بوستر حسن - فردي">
                 <div class="portfolio-overlay">
                     <span class="category">بوستر</span>
@@ -816,15 +959,15 @@
                     <p>تصميم بوستر فردي لحفلة موسيقية</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="eid" onclick="openLightbox('images/work4.jpg')">
+            <div class="portfolio-item" data-category="eid" onclick="openLightbox(3)">
                 <img src="images/work4.jpg" alt="عيد الأضحى - تصميم 1">
                 <div class="portfolio-overlay">
                     <span class="category">عيد الأضحى</span>
                     <h4>عيد الأضحى المبارك</h4>
-                    <p>تصميم تهنئة بمناسبة عيد الأضحى</p>
+                    <p>تصميم تهنئ�� بمناسبة عيد الأضحى</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="eid" onclick="openLightbox('images/work5.jpg')">
+            <div class="portfolio-item" data-category="eid" onclick="openLightbox(4)">
                 <img src="images/work5.jpg" alt="عيد الأضحى - تصميم 2">
                 <div class="portfolio-overlay">
                     <span class="category">عيد الأضحى</span>
@@ -832,7 +975,7 @@
                     <p>تصميم تهنئة بمناسبة عيد الأضحى</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="eid" onclick="openLightbox('images/work6.jpg')">
+            <div class="portfolio-item" data-category="eid" onclick="openLightbox(5)">
                 <img src="images/work6.jpg" alt="عيد الأضحى - تصميم 3">
                 <div class="portfolio-overlay">
                     <span class="category">عيد الأضحى</span>
@@ -840,7 +983,7 @@
                     <p>تصميم تهنئة بمناسبة عيد الأضحى</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="art" onclick="openLightbox('images/work7.jpg')">
+            <div class="portfolio-item" data-category="art" onclick="openLightbox(6)">
                 <img src="images/work7.jpg" alt="تصميم فني - الملاكمة">
                 <div class="portfolio-overlay">
                     <span class="category">فني</span>
@@ -848,7 +991,7 @@
                     <p>تصميم فني بأسلوب المانغا</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="art" onclick="openLightbox('images/work8.jpg')">
+            <div class="portfolio-item" data-category="art" onclick="openLightbox(7)">
                 <img src="images/work8.jpg" alt="تصميم فني - السهام">
                 <div class="portfolio-overlay">
                     <span class="category">فني</span>
@@ -856,7 +999,7 @@
                     <p>تصميم فني بأسلوب درامي</p>
                 </div>
             </div>
-            <div class="portfolio-item" data-category="art" onclick="openLightbox('images/work9.jpg')">
+            <div class="portfolio-item" data-category="art" onclick="openLightbox(8)">
                 <img src="images/work9.jpg" alt="تصميم فني - حقل دوار الشمس">
                 <div class="portfolio-overlay">
                     <span class="category">فني</span>
@@ -869,7 +1012,27 @@
 
     <div class="lightbox" id="lightbox">
         <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img src="" alt="Portfolio Image" id="lightboxImg">
+        <div class="lightbox-nav left">
+            <button onclick="previousImage()" title="الصورة السابقة">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="lightbox-nav right">
+            <button onclick="nextImage()" title="الصورة التالية">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+        <div class="lightbox-container">
+            <img src="" alt="صورة المحفظة" id="lightboxImg">
+            <div class="lightbox-info">
+                <span class="lightbox-category" id="lightboxCategory">فئة</span>
+                <h3 id="lightboxTitle">عنوان الصورة</h3>
+                <p id="lightboxDesc">وصف الصورة</p>
+            </div>
+        </div>
+        <div class="lightbox-counter">
+            <span id="imageCounter">1</span> / <span id="totalCounter">9</span>
+        </div>
     </div>
 
     <section class="section social" id="social">
@@ -947,6 +1110,81 @@
     </footer>
 
     <script>
+        // بيانات الصور
+        const portfolioData = [
+            { title: 'بوستر حسن - ونيس', description: 'تصميم بوستر دعائي لحفلة موسيقية', category: 'بوستر', image: 'images/work1.jpg' },
+            { title: 'بوستر حسن - العنوان', description: 'تصميم بوستر جماعي لحفلة موسيقية', category: 'بوستر', image: 'images/work2.jpg' },
+            { title: 'بوستر حسن - فردي', description: 'تصميم بوستر فردي لحفلة موسيقية', category: 'بوستر', image: 'images/work3.jpg' },
+            { title: 'عيد الأضحى المبارك', description: 'تصميم تهنئة بمناسبة عيد الأضحى', category: 'عيد الأضحى', image: 'images/work4.jpg' },
+            { title: 'عيد الأضحى - تصميم 2', description: 'تصميم تهنئة بمناسبة عيد الأضحى', category: 'عيد الأضحى', image: 'images/work5.jpg' },
+            { title: 'عيد الأضحى - تصميم 3', description: 'تصميم تهنئة بمناسبة عيد الأضحى', category: 'عيد الأضحى', image: 'images/work6.jpg' },
+            { title: 'قصة الملاكم', description: 'تصميم فني بأسلوب المانغا', category: 'فني', image: 'images/work7.jpg' },
+            { title: 'لكن يهزم المرء بأشيائه', description: 'تصميم فني بأسلوب درامي', category: 'فني', image: 'images/work8.jpg' },
+            { title: 'فاليوم كل عزيز بعده صار', description: 'تصميم فني بأسلوب سريالي', category: 'فني', image: 'images/work9.jpg' }
+        ];
+
+        let currentImageIndex = 0;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const data = portfolioData[index];
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxDesc = document.getElementById('lightboxDesc');
+            const lightboxCategory = document.getElementById('lightboxCategory');
+            const imageCounter = document.getElementById('imageCounter');
+            const totalCounter = document.getElementById('totalCounter');
+
+            lightboxImg.src = data.image;
+            lightboxTitle.textContent = data.title;
+            lightboxDesc.textContent = data.description;
+            lightboxCategory.textContent = data.category;
+            imageCounter.textContent = index + 1;
+            totalCounter.textContent = portfolioData.length;
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % portfolioData.length;
+            openLightbox(currentImageIndex);
+        }
+
+        function previousImage() {
+            currentImageIndex = (currentImageIndex - 1 + portfolioData.length) % portfolioData.length;
+            openLightbox(currentImageIndex);
+        }
+
+        // إغلاق عند النقر خارج الصورة
+        document.getElementById('lightbox')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // إغلاق عند الضغط على مفتاح Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // التنقل بين الصور بالأسهم
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'ArrowRight') previousImage();
+                if (e.key === 'ArrowLeft') nextImage();
+            }
+        });
+
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
         hamburger.addEventListener('click', () => {
@@ -1004,45 +1242,23 @@
                 }
             });
         }, { threshold: 0.1 });
-        fadeElements.forEach(el => fadeObserver.observe(el));
-        const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 30; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            particle.style.animationDelay = Math.random() * 10 + 's';
-            particle.style.width = Math.random() * 4 + 2 + 'px';
-            particle.style.height = particle.style.width;
-            particlesContainer.appendChild(particle);
-        }
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('تم إرسال رسالتك بنجاح! سأتواصل معك في أقرب وقت.');
-            e.target.reset();
+
+        fadeElements.forEach(element => {
+            fadeObserver.observe(element);
         });
-        function openLightbox(src) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            lightboxImg.src = src;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-        document.getElementById('lightbox').addEventListener('click', (e) => {
-            if (e.target === document.getElementById('lightbox')) {
-                closeLightbox();
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particlesContainer.appendChild(particle);
             }
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
+        }
+        createParticles();
     </script>
 </body>
 </html>
